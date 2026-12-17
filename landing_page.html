@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AM17 Sort · Cloud Node — Native Windows &amp; Android Companion</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Instrument Serif, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #F9F4EC;
+      --bg-paper: #FBFBF9;
+      --surface-white: #FFFFFF;
+      --surface-inset: #F4EFE6;
+      --ink-primary: #1D1B18;
+      --ink-secondary: #5C574F;
+      --ink-muted: #767067;
+      --accent-terra: #C2593F;
+      --accent-terra-hover: #A94830;
+      --sage-ok: #2D5A4A;
+      --amber-warn: #B45309;
+      --hairline: rgba(29, 27, 24, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-paper) 45%, #F7F2EA 100%);
+      color: var(--ink-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-serif-ed { font-family: 'Instrument Serif', Georgia, serif; letter-spacing: -0.015em; }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    /* Subtle dot-grid paper backdrop for hero */
+    .dot-paper {
+      background-image: radial-gradient(rgba(92, 87, 79, 0.12) 1px, transparent 0);
+      background-size: 22px 22px;
+    }
+
+    /* Sticky frosted glass nav */
+    .glass-nav {
+      background: rgba(249, 244, 236, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    /* Soft editorial studio card */
+    .studio-card {
+      background: var(--surface-white);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      box-shadow: 0 6px 22px -6px rgba(29, 27, 24, 0.05), 0 1px 3px rgba(29, 27, 24, 0.03);
+    }
+
+    /* Reticle corner accent card matching AM17 Sort panel */
+    .reticle-card {
+      position: relative;
+      background: var(--surface-white);
+      border: 1px solid #E6DEC9;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px -4px rgba(29, 27, 24, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .reticle-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -8px rgba(194, 89, 63, 0.12), 0 2px 6px rgba(29, 27, 24, 0.04);
+    }
+    .reticle-card::before,
+    .reticle-card::after {
+      content: '';
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      pointer-events: none;
+    }
+    .reticle-card::before {
+      top: 6px; left: 6px;
+      border-top: 1.5px solid var(--accent-terra);
+      border-left: 1.5px solid var(--accent-terra);
+      border-top-left-radius: 2px;
+    }
+    .reticle-card::after {
+      bottom: 6px; right: 6px;
+      border-bottom: 1.5px solid var(--accent-terra);
+      border-right: 1.5px solid var(--accent-terra);
+      border-bottom-right-radius: 2px;
+    }
+
+    /* Multi-layer shadow for Windows 11 desktop preview */
+    .win-mockup-shadow {
+      box-shadow:
+        0 30px 68px -20px rgba(29, 27, 24, 0.18),
+        0 12px 26px -10px rgba(194, 89, 63, 0.10),
+        0 0 0 1px rgba(29, 27, 24, 0.09);
+    }
+
+    /* Strictly static, non-interactive preview */
+    .static-preview {
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.42; transform: scale(0.86); }
+    }
+    .pulse-dot { animation: pulseDot 1.8s ease-in-out infinite; }
+
+    /* Smooth Accordions (Changelog & FAQ) */
+    .acc-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease-out;
+    }
+    .acc-item.open .acc-body { max-height: 500px; }
+    .acc-item.open .acc-chev { transform: rotate(180deg); }
+    .acc-chev { transition: transform 0.22s ease; }
+
+    /* Mobile Drawer transition */
+    #mobileMenu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.26s ease-out;
+    }
+    #mobileMenu.open {
+      max-height: 360px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       1. STICKY FROSTED-GLASS NAVIGATION + RESPONSIVE MOBILE MENU
+       ===================================================================== -->
+  <header class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <a href="#overview" class="flex items-center gap-2.5 group shrink-0 min-w-0">
+        <span class="w-8 h-8 rounded-lg bg-[#1D1B18] border border-[#C2593F] text-[#F9F4EC] font-mono-tech text-[10px] font-bold flex items-center justify-center shadow-xs group-hover:scale-105 transition shrink-0">
+          17
+        </span>
+        <span class="font-semibold text-[14.5px] sm:text-[15px] tracking-tight text-[#1D1B18] truncate">
+          AM17 Sort · Cloud Node
+        </span>
+        <span id="navVersionBadge" class="hidden sm:inline-flex font-mono-tech text-[10px] px-2 py-0.5 rounded-full bg-[#EFE8DC] text-[#5C574F] font-semibold shrink-0">
+          v1.0.0
+        </span>
+      </a>
+
+      <!-- Desktop Smooth-Scroll Links -->
+      <nav class="hidden md:flex items-center gap-1 font-mono-tech text-[11px] font-medium text-[#5C574F]">
+        <a href="#overview" class="px-3 py-1.5 rounded-full hover:text-[#1D1B18] hover:bg-[#EFE8DC]/70 transition">Overview</a>
+        <a href="#specs" class="px-3 py-1.5 rounded-full hover:text-[#1D1B18] hover:bg-[#EFE8DC]/70 transition">Specs</a>
+        <a href="#releases" class="px-3 py-1.5 rounded-full hover:text-[#1D1B18] hover:bg-[#EFE8DC]/70 transition">Releases</a>
+        <a href="mailto:Ayushmauryaofficial17@gmail.com?subject=AM17%20Sort%20Support%20Request&body=Hi%20Ayush,%0A%0AVersion%20(v1.0.0):%0ADevice%20/%20OS:%0AIssue%20description:%0A%0AThanks!"
+           data-mailto-support
+           class="px-3 py-1.5 rounded-full hover:text-[#C2593F] hover:bg-[#EFE8DC]/70 transition">Support</a>
+        <a href="#faq" class="px-3 py-1.5 rounded-full hover:text-[#1D1B18] hover:bg-[#EFE8DC]/70 transition">FAQ</a>
+        <a id="navGithubLink" href="https://github.com/ayushmaurya17/am17-smart-sort" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-1.5 rounded-full hover:text-[#C2593F] hover:bg-[#EFE8DC]/70 transition flex items-center gap-1">
+          GitHub <span class="text-[#C2593F]">↗</span>
+        </a>
+      </nav>
+
+      <!-- Right Controls: Compact Download Button + Mobile Hamburger -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="startDownload('exe')"
+                class="hidden sm:inline-flex px-4 py-2 rounded-full bg-[#1D1B18] hover:bg-[#35312C] text-[#F9F4EC] font-mono-tech text-[11px] font-bold cursor-pointer transition shadow-xs">
+          Download .exe
+        </button>
+
+        <button id="menuToggleBtn" onclick="toggleMobileMenu()" aria-label="Toggle Navigation Menu"
+                class="md:hidden w-10 h-10 rounded-xl bg-white border border-[#E6DEC9] text-[#1D1B18] flex items-center justify-center cursor-pointer active:scale-95 transition">
+          <svg id="iconOpen" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+          <svg id="iconClose" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Hamburger Drawer -->
+    <div id="mobileMenu" class="md:hidden border-t border-[#1D1B18]/8 bg-[#F9F4EC]/98 backdrop-blur-xl">
+      <div class="px-4 py-3 flex flex-col gap-1 font-mono-tech text-[12px] font-medium text-[#1D1B18]">
+        <a href="#overview" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-[#EFE8DC] transition">Overview</a>
+        <a href="#specs" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-[#EFE8DC] transition">Specs</a>
+        <a href="#releases" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-[#EFE8DC] transition">Releases</a>
+        <a href="mailto:Ayushmauryaofficial17@gmail.com?subject=AM17%20Sort%20Support%20Request&body=Hi%20Ayush,%0A%0AVersion%20(v1.0.0):%0ADevice%20/%20OS:%0AIssue%20description:%0A%0AThanks!"
+           data-mailto-support
+           onclick="closeMobileMenu()"
+           class="px-3 py-2.5 rounded-xl hover:bg-[#EFE8DC] text-[#C2593F] font-semibold transition">Support (Email)</a>
+        <a href="#faq" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-[#EFE8DC] transition">FAQ</a>
+        <a id="mobGithubLink" href="https://github.com/ayushmaurya17/am17-smart-sort" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-2.5 rounded-xl hover:bg-[#EFE8DC] text-[#C2593F] font-semibold transition">
+          GitHub ↗
+        </a>
+        <button onclick="closeMobileMenu(); startDownload('exe');"
+                class="mt-1 w-full py-2.5 rounded-xl bg-[#C2593F] text-white font-bold text-center cursor-pointer">
+          ↓ Download AM17-Admin-Setup.exe
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. HERO SECTION (1B WARM EDITORIAL + 2A QUIET STUDIO SPLIT)
+         ===================================================================== -->
+    <section id="overview" class="dot-paper border-b border-[#1D1B18]/8 pt-10 sm:pt-14 pb-14 sm:pb-20">
+      <div class="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Column: Editorial Headline & Download CTAs -->
+        <div class="lg:col-span-5 space-y-6">
+          <div id="heroReleasePill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E6DEC9] shadow-xs font-mono-tech text-[10px] font-bold text-[#2D5A4A]">
+            <span class="w-2 h-2 rounded-full bg-[#2D5A4A] pulse-dot"></span>
+            ● LATEST RELEASE · v1.0.0 · Dec 2026
+          </div>
+
+          <h1 class="text-4xl sm:text-[52px] font-semibold tracking-tight text-[#1D1B18] leading-[1.06]">
+            Your Cloud Node.<br />
+            <span class="font-serif-ed italic font-normal text-[#C2593F]">Native</span> on Windows.
+          </h1>
+
+          <p class="text-[15px] sm:text-base text-[#5C574F] leading-relaxed">
+            A calm, dedicated desktop command center for your FastAPI + Ollama + Tailscale server. Monitors live RTX 3050 thermals, thermal warnings (<code class="font-mono-tech text-[12px] bg-[#EFE8DC] px-1 rounded">MAX FAN ↗</code>), and drive I/O — with zero browser tabs and zero stray terminal windows.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button onclick="startDownload('exe')"
+                    class="px-5 py-3.5 rounded-xl bg-[#C2593F] hover:bg-[#A94830] text-white font-mono-tech text-[12px] font-bold shadow-lg shadow-[#C2593F]/20 transition cursor-pointer flex flex-col items-center sm:items-start justify-center">
+              <span>↓ Download AM17-Admin-Setup.exe</span>
+              <span id="heroExeMeta" class="text-[9.5px] font-normal text-white/85 mt-0.5">Windows 10/11 (x64) · ~18.4 MB</span>
+            </button>
+
+            <div class="flex items-center gap-2 sm:flex-col sm:items-start sm:justify-center">
+              <button onclick="startDownload('apk')"
+                      class="w-full px-4 py-2 rounded-xl bg-white hover:bg-[#F9F4EC] border border-[#D8CEBC] text-[#1D1B18] font-mono-tech text-[11px] font-semibold transition cursor-pointer shadow-xs">
+                Companion APK (v1.0.0)
+              </button>
+              <a href="#releases" class="font-mono-tech text-[10.5px] text-[#5C574F] hover:text-[#C2593F] underline underline-offset-4 px-1 transition shrink-0">
+                Release Notes ↓
+              </a>
+            </div>
+          </div>
+
+          <!-- Compatibility Line -->
+          <div class="pt-2 border-t border-[#1D1B18]/8 font-mono-tech text-[10px] text-[#5C574F] flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span>Windows 10/11 (64-bit)</span>
+            <span class="opacity-40">·</span>
+            <span>WebView2 Runtime</span>
+            <span class="opacity-40">·</span>
+            <span>Tailscale Ready</span>
+            <span class="opacity-40">·</span>
+            <span class="text-[#2D5A4A] font-semibold">Zero Auto-Boot</span>
+          </div>
+        </div>
+
+        <!-- Right Column: STRICTLY STATIC WINDOWS 11 DESKTOP APP PREVIEW -->
+        <div class="lg:col-span-7 relative">
+          <div class="absolute -inset-4 bg-gradient-to-tr from-[#C2593F]/15 via-[#F4EFE6]/60 to-[#2D5A4A]/12 rounded-3xl blur-3xl -z-10"></div>
+
+          <!-- Framed Static Preview (Authentic Win11 controls on right) -->
+          <div class="static-preview rounded-xl overflow-hidden bg-[#F7F4EE] border border-[#DED6C6] win-mockup-shadow font-mono-tech text-[#1D1B18]">
+            <!-- Authentic Windows 11 Native Titlebar -->
+            <div class="h-8 pl-3 pr-0 bg-[#EFEAE1] border-b border-[#DED6C6] flex items-center justify-between text-[10px]">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-4 h-4 rounded bg-[#1D1B18] border border-[#C2593F] text-[#F9F4EC] text-[7px] font-bold flex items-center justify-center shrink-0">17</span>
+                <span class="font-sans font-semibold text-[#1D1B18] truncate">AM17 Sort · Cloud Node</span>
+                <span class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-[#E4DDD0] text-[#5C574F] text-[7.5px] uppercase tracking-wider font-semibold">Static Preview</span>
+              </div>
+              <div class="flex items-center h-full text-[#3A3630] shrink-0">
+                <span class="w-9 h-full flex items-center justify-center">
+                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" stroke-width="1"/></svg>
+                </span>
+                <span class="w-9 h-full flex items-center justify-center">
+                  <svg width="9" height="9" viewBox="0 0 10 10" fill="none"><rect x="1" y="1" width="8" height="8" stroke="currentColor" stroke-width="1"/></svg>
+                </span>
+                <span class="w-9 h-full flex items-center justify-center">
+                  <svg width="9" height="9" viewBox="0 0 10 10" fill="none"><path d="M1 1L9 9M9 1L1 9" stroke="currentColor" stroke-width="1.1"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Inner Option 1 Split "Sandwich" Dashboard Snapshot -->
+            <div class="p-3 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[#E5DEC9]">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold text-[#1D1B18]">AM17 Sort · Cloud Node</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#2D5A4A]/15 text-[#2D5A4A] text-[7px] font-bold">● ONLINE</span>
+                </div>
+                <div class="flex items-center gap-1 text-[7px]">
+                  <span class="px-1.5 py-0.5 rounded bg-[#C2593F] text-white font-bold">⚡ Test Batch</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#1D1B18] text-white font-semibold">Re-Index (7B)</span>
+                </div>
+              </div>
+
+              <!-- 6-Cell Tactical Annunciator Matrix -->
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-[7px]">
+                <div class="bg-[#FDFBF7] border border-[#E5DEC9] rounded-lg p-1.5">
+                  <div class="text-[#C2593F] font-bold">RTX 3050</div>
+                  <div class="text-[9px] font-bold mt-0.5">56°C · 18%</div>
+                  <div class="text-[#5C574F] truncate">24W · EC Auto</div>
+                </div>
+                <div class="bg-[#FDFBF7] border border-[#E5DEC9] rounded-lg p-1.5">
+                  <div class="text-[#2D5A4A] font-bold">HOST CPU</div>
+                  <div class="text-[9px] font-bold mt-0.5">61°C · 35%</div>
+                  <div class="text-[#5C574F] truncate">2.1G · EC Auto</div>
+                </div>
+                <div class="bg-[#FDFBF7] border border-[#E5DEC9] rounded-lg p-1.5">
+                  <div class="text-[#5C574F] font-bold">VRAM &amp; RAM</div>
+                  <div class="text-[8px] font-bold mt-0.5">2.4 / 6.0G</div>
+                  <div class="w-full h-1 rounded-full bg-[#EFE8DC] mt-1"><div class="h-full w-2/5 bg-[#C2593F] rounded-full"></div></div>
+                </div>
+                <div class="bg-[#FDFBF7] border border-[#E5DEC9] rounded-lg p-1.5">
+                  <div class="text-[#5C574F] font-bold">POWER</div>
+                  <div class="text-[8px] font-bold text-[#2D5A4A] mt-0.5">AC PLUGGED</div>
+                  <div class="text-[#5C574F]">Up 44m</div>
+                </div>
+                <div class="bg-[#FDFBF7] border border-[#E5DEC9] rounded-lg p-1.5">
+                  <div class="text-[#5C574F] font-bold">LINK</div>
+                  <div class="text-[8px] font-bold mt-0.5">↓ 14.2 Mbps</div>
+                  <div class="text-[#C2593F]">↑ 3.8 Mbps</div>
+                </div>
+                <div class="bg-[#FDFBF7] border border-[#E5DEC9] rounded-lg p-1.5">
+                  <div class="text-[#5C574F] font-bold">MESH PING</div>
+                  <div class="text-[8px] font-bold text-[#2D5A4A] mt-0.5">TS 18 ms</div>
+                  <div class="text-[#5C574F]">Loss 0%</div>
+                </div>
+              </div>
+
+              <!-- Middle 2-Column Control Plane -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 text-[7px]">
+                <div class="sm:col-span-6 space-y-1.5">
+                  <div class="bg-[#FDFBF7] border border-[#E5DEC9] rounded-lg p-1.5 space-y-1">
+                    <div class="font-bold text-[7.5px]">Node Availability</div>
+                    <div class="grid grid-cols-3 gap-1 text-center">
+                      <span class="py-0.5 rounded bg-[#2D5A4A] text-white font-bold">Online</span>
+                      <span class="py-0.5 rounded bg-[#F7F4EE] border border-[#E5DEC9] text-[#5C574F]">Throttle</span>
+                      <span class="py-0.5 rounded bg-[#F7F4EE] border border-[#E5DEC9] text-[#5C574F]">Put Down</span>
+                    </div>
+                  </div>
+                  <div class="bg-[#FDFBF7] border border-[#E5DEC9] rounded-lg p-1.5 space-y-1">
+                    <div class="flex justify-between font-bold text-[7.5px]">
+                      <span>Ollama Vision Models (V1)</span>
+                      <span class="text-[#C2593F]">2.4 / 6 GB</span>
+                    </div>
+                    <div class="flex justify-between items-center p-1 rounded bg-[#F4ECE1] border border-[#C2593F]/50">
+                      <span class="font-bold">qwen2.5vl:3b</span>
+                      <span class="px-1.5 py-0.5 rounded bg-[#1D1B18] text-white font-bold">● Unload</span>
+                    </div>
+                    <div class="flex justify-between items-center p-1 rounded bg-[#F7F4EE] border border-[#E5DEC9]">
+                      <span class="font-semibold">gemma3:4b</span>
+                      <span class="px-1.5 py-0.5 rounded bg-white border border-[#C2593F]/50 text-[#A94830] font-bold">Load</span>
+                    </div>
+                    <div class="flex justify-between items-center p-1 rounded bg-[#F7F4EE] border border-[#E5DEC9]">
+                      <span class="font-semibold">minicpm-v:8b</span>
+                      <span class="px-1.5 py-0.5 rounded bg-[#C2593F] text-white font-bold">↓ Pull</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sm:col-span-6 space-y-1.5">
+                  <div class="bg-[#FDFBF7] border border-[#E5DEC9] rounded-lg p-1.5 space-y-1">
+                    <div class="flex justify-between font-bold text-[7.5px]">
+                      <span>D: NVMe SSD + E: Cold HDD</span>
+                      <span class="text-[#2D5A4A]">R/W Live</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1">
+                      <div class="p-1 rounded bg-[#F7F4EE] border border-[#E5DEC9]">
+                        <div class="font-bold">D: 21.5G free</div>
+                        <div class="text-[#5C574F]">R 1.2 · W 3.5 MB/s</div>
+                      </div>
+                      <div class="p-1 rounded bg-[#F7F4EE] border border-[#E5DEC9]">
+                        <div class="font-bold">E: Cold HDD</div>
+                        <div class="text-[#5C574F]">0/0 · Standby</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="bg-[#FDFBF7] border border-[#E5DEC9] rounded-lg p-1.5 flex justify-between items-center">
+                    <span class="font-bold text-[7.5px]">Personal Cloud (F: USB)</span>
+                    <span class="px-1.5 py-0.5 rounded bg-[#C2593F]/12 text-[#A94830] font-bold">○ Offline</span>
+                  </div>
+                  <div class="bg-[#FDFBF7] border border-[#E5DEC9] rounded-lg p-1.5 flex justify-between items-center">
+                    <span class="font-bold text-[7.5px]">Friend GPU Keys</span>
+                    <span class="px-1.5 py-0.5 rounded bg-[#2D5A4A]/12 text-[#2D5A4A] font-bold">RAM-ONLY</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Observability Row -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 text-[7px]">
+                <div class="sm:col-span-8 bg-[#FDFBF7] border border-[#E5DEC9] rounded-lg p-1.5">
+                  <div class="flex justify-between font-bold mb-0.5">
+                    <span>24-Hour Peak Stress Recorder</span>
+                    <span class="text-[#C2593F]">— GPU · -- CPU</span>
+                  </div>
+                  <svg viewBox="0 0 420 28" class="w-full h-auto">
+                    <line x1="0" y1="25" x2="420" y2="25" stroke="#E5DEC9" stroke-width="1"/>
+                    <polyline fill="none" stroke="#C2593F" stroke-width="1.4" points="0,25 85,25 112,9 138,25 255,25 282,6 308,25 365,16 390,25 420,25"/>
+                    <polyline fill="none" stroke="#2D5A4A" stroke-width="1.2" stroke-dasharray="3 2" points="0,24 100,22 128,14 160,23 270,21 298,11 330,22 420,23"/>
+                  </svg>
+                </div>
+                <div class="sm:col-span-4 bg-[#FDFBF7] border border-[#E5DEC9] rounded-lg p-1.5 space-y-0.5">
+                  <div class="flex justify-between font-bold"><span>Mesh Nodes</span><span class="text-[#2D5A4A]">1 ONLINE</span></div>
+                  <div class="flex justify-between"><span>● Ayush-ALG</span><span class="text-[#2D5A4A] font-bold">0.2ms</span></div>
+                  <div class="flex justify-between text-[#5C574F]"><span>○ Ayush CMF</span><span>DERP</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. HARDWARE & ARCHITECTURE SPECS SECTION (#specs)
+         ===================================================================== -->
+    <section id="specs" class="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <div class="font-mono-tech text-[10.5px] font-bold uppercase tracking-widest text-[#C2593F]">System Specifications</div>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1D1B18] mt-1">
+            Engineered for <span class="font-serif-ed italic font-normal text-[#5C574F]">local-first</span> reliability.
+          </h2>
+        </div>
+        <p class="font-mono-tech text-[11px] text-[#5C574F]">No cloud bloat. Every sensor reads directly from your machine.</p>
+      </div>
+
+      <!-- 4 Reticle-Bordered Highlight Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="reticle-card p-5 space-y-1.5">
+          <div class="font-mono-tech text-[9.5px] font-bold text-[#C2593F] uppercase tracking-wider">ON-DEMAND LIFECYCLE</div>
+          <h3 class="font-serif-ed text-2xl text-[#1D1B18]">Start &amp; Stop Cleanly</h3>
+          <p class="text-[13px] text-[#5C574F] leading-relaxed">
+            Launches FastAPI silently inside the desktop window and terminates workers cleanly when you exit.
+          </p>
+        </div>
+
+        <div class="reticle-card p-5 space-y-1.5">
+          <div class="font-mono-tech text-[9.5px] font-bold text-[#2D5A4A] uppercase tracking-wider">ZERO AUTO-BOOT</div>
+          <h3 class="font-serif-ed text-2xl text-[#1D1B18]">Quiet Startup</h3>
+          <p class="text-[13px] text-[#5C574F] leading-relaxed">
+            Never adds background services to Windows startup. Runs only when you double-click the shortcut.
+          </p>
+        </div>
+
+        <div class="reticle-card p-5 space-y-1.5">
+          <div class="font-mono-tech text-[9.5px] font-bold text-[#C2593F] uppercase tracking-wider">SAFE VRAM LOCK</div>
+          <h3 class="font-serif-ed text-2xl text-[#1D1B18]">6 GB OOM Guard</h3>
+          <p class="text-[13px] text-[#5C574F] leading-relaxed">
+            Serializes Ollama pulls and VRAM swaps behind <code class="font-mono-tech text-[11px] bg-[#EFE8DC] px-1 rounded">asyncio.Lock()</code> to prevent crashes.
+          </p>
+        </div>
+
+        <div class="reticle-card p-5 space-y-1.5">
+          <div class="font-mono-tech text-[9.5px] font-bold text-[#2D5A4A] uppercase tracking-wider">LIVE DISK &amp; THERMALS</div>
+          <h3 class="font-serif-ed text-2xl text-[#1D1B18]">Real Hardware Data</h3>
+          <p class="text-[13px] text-[#5C574F] leading-relaxed">
+            Reads live D:/E:/F: MB/s via <code class="font-mono-tech text-[11px] bg-[#EFE8DC] px-1 rounded">psutil</code> and alerts you with <code class="font-mono-tech text-[11px] bg-[#EFE8DC] px-1 rounded">MAX FAN ↗</code> warnings.
+          </p>
+        </div>
+      </div>
+
+      <!-- Structured 2-Column Technical Spec Sheet -->
+      <div class="studio-card overflow-hidden">
+        <div class="px-6 py-4 bg-[#F9F4EC] border-b border-[#1D1B18]/8 flex items-center justify-between font-mono-tech text-[11px]">
+          <span class="font-bold text-[#1D1B18] uppercase tracking-wider">Technical Spec Sheet</span>
+          <span class="text-[#2D5A4A] font-semibold">AM17-NODE-X64</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#1D1B18]/8 font-mono-tech text-[11.5px]">
+          <div class="divide-y divide-[#1D1B18]/8">
+            <div class="px-6 py-3.5 flex justify-between gap-4">
+              <span class="text-[#5C574F]">OS Support</span>
+              <span class="text-[#1D1B18] font-semibold text-right">Windows 10 / 11 (64-bit)</span>
+            </div>
+            <div class="px-6 py-3.5 flex justify-between gap-4">
+              <span class="text-[#5C574F]">RAM / VRAM</span>
+              <span class="text-[#1D1B18] font-semibold text-right">8 GB+ RAM · 6 GB GPU (or CPU)</span>
+            </div>
+            <div class="px-6 py-3.5 flex justify-between gap-4">
+              <span class="text-[#5C574F]">Backend Engine</span>
+              <span class="text-[#1D1B18] font-semibold text-right">FastAPI + Uvicorn + Ollama</span>
+            </div>
+          </div>
+
+          <div class="divide-y divide-[#1D1B18]/8 border-t md:border-t-0 border-[#1D1B18]/8">
+            <div class="px-6 py-3.5 flex justify-between gap-4">
+              <span class="text-[#5C574F]">Telemetry</span>
+              <span class="text-[#1D1B18] font-semibold text-right">psutil + Thermal Warning Banners</span>
+            </div>
+            <div class="px-6 py-3.5 flex justify-between gap-4">
+              <span class="text-[#5C574F]">Networking</span>
+              <span class="text-[#1D1B18] font-semibold text-right">Tailscale Mesh · Zero-Shadow</span>
+            </div>
+            <div class="px-6 py-3.5 flex justify-between gap-4">
+              <span class="text-[#5C574F]">Desktop Shell</span>
+              <span class="text-[#1D1B18] font-semibold text-right">pywebview / Edge WebView2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. RELEASES, DOWNLOADS & VERIFICATION SECTION (#releases)
+         ===================================================================== -->
+    <section id="releases" class="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <div class="font-mono-tech text-[10.5px] font-bold uppercase tracking-widest text-[#C2593F]">Releases &amp; Verification</div>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1D1B18] mt-1">
+            Downloads &amp; Checksums
+          </h2>
+        </div>
+        <span id="releasesBadge" class="font-mono-tech text-[11px] px-3 py-1 rounded-full bg-[#2D5A4A]/12 text-[#2D5A4A] font-bold w-fit">
+          ● Current: v1.0.0
+        </span>
+      </div>
+
+      <div class="studio-card p-6 space-y-4 font-mono-tech">
+        <!-- Binary 1: Windows .exe -->
+        <div class="p-4 rounded-xl bg-[#F9F4EC] border border-[#E6DEC9] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="exeFileName" class="text-sm font-bold text-[#1D1B18]">AM17-Admin-Setup.exe</span>
+              <span class="text-[9.5px] px-2 py-0.5 rounded bg-white border border-[#D8CEBC] text-[#5C574F] font-semibold">Windows x64 · ~18.4 MB</span>
+              <span class="text-[9.5px] px-2 py-0.5 rounded bg-[#2D5A4A]/15 text-[#2D5A4A] font-bold">RECOMMENDED</span>
+            </div>
+            <div class="text-[10px] text-[#5C574F] flex items-center gap-2 flex-wrap">
+              <span>SHA-256:</span>
+              <code id="exeHashText" class="px-2 py-0.5 rounded bg-white border border-[#E6DEC9] text-[#1D1B18] break-all">REPLACE_WITH_REAL_EXE_SHA256</code>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0 flex-wrap">
+            <button onclick="copyConfigHash('exe', this)"
+                    class="px-3.5 py-2 rounded-xl bg-white hover:bg-[#EFE8DC] border border-[#D8CEBC] text-[#1D1B18] text-[11px] font-semibold cursor-pointer transition">
+              Copy SHA-256
+            </button>
+            <button onclick="startDownload('exe')"
+                    class="px-4 py-2 rounded-xl bg-[#C2593F] hover:bg-[#A94830] text-white text-[11px] font-bold cursor-pointer transition shadow-sm">
+              ↓ Download .exe
+            </button>
+          </div>
+        </div>
+
+        <!-- Binary 2: Android .apk -->
+        <div class="p-4 rounded-xl bg-[#F9F4EC] border border-[#E6DEC9] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="apkFileName" class="text-sm font-bold text-[#1D1B18]">app-release.apk</span>
+              <span class="text-[9.5px] px-2 py-0.5 rounded bg-white border border-[#D8CEBC] text-[#5C574F] font-semibold">Android 10+ · ~14.2 MB</span>
+              <span class="text-[9.5px] px-2 py-0.5 rounded bg-[#EFE8DC] text-[#5C574F] font-semibold">COMPANION APP</span>
+            </div>
+            <div class="text-[10px] text-[#5C574F] flex items-center gap-2 flex-wrap">
+              <span>SHA-256:</span>
+              <code id="apkHashText" class="px-2 py-0.5 rounded bg-white border border-[#E6DEC9] text-[#1D1B18] break-all">REPLACE_WITH_REAL_APK_SHA256</code>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0 flex-wrap">
+            <button onclick="copyConfigHash('apk', this)"
+                    class="px-3.5 py-2 rounded-xl bg-white hover:bg-[#EFE8DC] border border-[#D8CEBC] text-[#1D1B18] text-[11px] font-semibold cursor-pointer transition">
+              Copy SHA-256
+            </button>
+            <button onclick="startDownload('apk')"
+                    class="px-4 py-2 rounded-xl bg-[#1D1B18] hover:bg-[#35312C] text-[#F9F4EC] text-[11px] font-bold cursor-pointer transition shadow-sm">
+              ↓ Download .apk
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Release History / Changelog -->
+        <div class="pt-3 space-y-2">
+          <div class="text-[10px] font-bold text-[#5C574F] uppercase tracking-wider px-1">Changelog &amp; Release History</div>
+
+          <div class="acc-item open rounded-xl border border-[#E6DEC9] bg-white overflow-hidden">
+            <button onclick="toggleAcc(this)" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-[#F9F4EC] transition cursor-pointer">
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded bg-[#C2593F]/15 text-[#A94830] text-[10px] font-bold">v1.0.0</span>
+                <span class="text-xs font-bold text-[#1D1B18]">Unified Option 1 Split Sandwich, V1 Launcher &amp; Thermal Alerts</span>
+                <span class="text-[10px] text-[#5C574F]">Dec 17, 2026</span>
+              </div>
+              <span class="acc-chev text-[#5C574F] text-xs">▾</span>
+            </button>
+            <div class="acc-body">
+              <ul class="px-8 pb-4 pt-1 space-y-1.5 text-[12px] font-sans text-[#5C574F] list-disc">
+                <li>Consolidated Control Plane and Laptop HUD Telemetry into the Option 1 Split Sandwich dashboard.</li>
+                <li>Shipped 3-state Ollama model lifecycle (<code class="font-mono-tech text-[10.5px]">NOT PULLED → INSTALLED → ● LOADED</code>) serialized with <code class="font-mono-tech text-[10.5px]">asyncio.Lock()</code>.</li>
+                <li>Added live per-drive R/W speeds (<code class="font-mono-tech text-[10.5px]">D:\</code>, <code class="font-mono-tech text-[10.5px]">E:\</code>, <code class="font-mono-tech text-[10.5px]">F:\</code> USB) and lightweight <code class="font-mono-tech text-[10.5px]">MAX FAN ↗</code> thermal warning banners with 5°C hysteresis.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. SUPPORT & QUICK START (#support)
+         ===================================================================== -->
+    <section id="support" class="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 space-y-8">
+      <div>
+        <div class="font-mono-tech text-[10.5px] font-bold uppercase tracking-widest text-[#C2593F]">Support &amp; Quick Start</div>
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1D1B18] mt-1">
+          Direct support &amp; setup guides.
+        </h2>
+      </div>
+
+      <!-- 3-Column Support Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Quick Start -->
+        <div class="studio-card p-6 space-y-4">
+          <div class="font-mono-tech text-[10px] font-bold text-[#C2593F] uppercase tracking-wider">3-Step Quick Start</div>
+          <div class="space-y-3 text-[13px] text-[#5C574F]">
+            <div class="flex gap-3">
+              <span class="font-mono-tech text-[10.5px] font-bold text-[#1D1B18] bg-[#EFE8DC] w-6 h-6 rounded-md flex items-center justify-center shrink-0">01</span>
+              <div><strong class="text-[#1D1B18]">Install:</strong> Run <code class="font-mono-tech text-[11px]">AM17-Admin-Setup.exe</code> or sideload <code class="font-mono-tech text-[11px]">app-release.apk</code>.</div>
+            </div>
+            <div class="flex gap-3">
+              <span class="font-mono-tech text-[10.5px] font-bold text-[#1D1B18] bg-[#EFE8DC] w-6 h-6 rounded-md flex items-center justify-center shrink-0">02</span>
+              <div><strong class="text-[#1D1B18]">Connect Tailscale:</strong> Sign in on both your laptop and phone for private mesh access.</div>
+            </div>
+            <div class="flex gap-3">
+              <span class="font-mono-tech text-[10.5px] font-bold text-[#1D1B18] bg-[#EFE8DC] w-6 h-6 rounded-md flex items-center justify-center shrink-0">03</span>
+              <div><strong class="text-[#1D1B18]">Sort &amp; Monitor:</strong> Manage models, watch thermal alerts, and exit cleanly.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PowerShell Diagnostics -->
+        <div class="studio-card p-6 space-y-3">
+          <div class="font-mono-tech text-[10px] font-bold text-[#2D5A4A] uppercase tracking-wider">PowerShell Diagnostics</div>
+          <p class="text-[12.5px] text-[#5C574F]">Verify binary integrity or inspect mapped Windows drives:</p>
+
+          <div class="space-y-2 font-mono-tech text-[10px]">
+            <div class="p-2.5 rounded-lg bg-[#1D1B18] text-[#F9F4EC] flex items-center justify-between gap-2">
+              <span class="truncate">Get-FileHash .\app-release.apk -Algorithm SHA256</span>
+              <button onclick="copyText('Get-FileHash .\\app-release.apk -Algorithm SHA256', this, 'Hash command copied!')"
+                      class="px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-white font-bold cursor-pointer shrink-0">
+                Copy
+              </button>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[#1D1B18] text-[#F9F4EC] flex items-center justify-between gap-2">
+              <span class="truncate">Get-Partition | Select DiskNumber, DriveLetter</span>
+              <button onclick="copyText('Get-Partition | Select DiskNumber, DriveLetter', this, 'Partition command copied!')"
+                      class="px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-white font-bold cursor-pointer shrink-0">
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direct Email Support Card -->
+        <div class="studio-card p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="font-mono-tech text-[10px] font-bold text-[#C2593F] uppercase tracking-wider">Need Help? Email Support</div>
+            <h3 class="font-serif-ed text-2xl text-[#1D1B18]">Write directly to Support</h3>
+            <p class="text-[13px] text-[#5C574F] leading-relaxed">
+              Have a setup question or running into a bug? Click below to open your default email app with a pre-filled subject line.
+            </p>
+          </div>
+          <div class="flex flex-col gap-2">
+            <a href="mailto:Ayushmauryaofficial17@gmail.com?subject=AM17%20Sort%20Support%20Request&body=Hi%20Ayush,%0A%0AVersion%20(v1.0.0):%0ADevice%20/%20OS:%0AIssue%20description:%0A%0AThanks!"
+               data-mailto-support
+               class="w-full py-2.5 px-3 rounded-xl bg-[#C2593F] hover:bg-[#A94830] text-white font-mono-tech text-[11px] font-bold text-center transition shadow-xs">
+              Email Support
+            </a>
+            <button onclick="copySupportEmail(this)"
+                    class="w-full py-2 rounded-xl bg-white hover:bg-[#EFE8DC] border border-[#D8CEBC] text-[#1D1B18] font-mono-tech text-[11px] font-semibold cursor-pointer transition">
+              Copy Support Email
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. EXPANDED FAQ (#faq) — 8 CLEAR, BEGINNER-FRIENDLY ACCORDIONS
+         ===================================================================== -->
+    <section id="faq" class="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <div class="font-mono-tech text-[10.5px] font-bold uppercase tracking-widest text-[#C2593F]">FAQ</div>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1D1B18] mt-1">
+            Frequently Asked Questions
+          </h2>
+        </div>
+        <p class="font-mono-tech text-[11px] text-[#767067]">8 quick answers to get you running smoothly.</p>
+      </div>
+
+      <div class="studio-card p-5 sm:p-6 space-y-2.5">
+        <!-- FAQ 1 -->
+        <div class="acc-item open rounded-xl border border-[#E6DEC9] bg-[#F9F4EC]/70 overflow-hidden">
+          <button onclick="toggleAcc(this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left cursor-pointer">
+            <span class="text-[13.5px] font-semibold text-[#1D1B18]">1. How do I install and run AM17 Sort on Windows?</span>
+            <span class="acc-chev text-[#767067] font-mono-tech text-xs shrink-0">▾</span>
+          </button>
+          <div class="acc-body">
+            <p class="px-4 pb-4 text-[13px] text-[#5C574F] leading-relaxed">
+              Run <code class="font-mono-tech text-[11px]">AM17-Admin-Setup.exe</code> (or launch the server script inside your local folder). AM17 Sort uses an on-demand lifecycle with <strong>zero auto-boot</strong>—it never runs on Windows startup and only stays active while you have it open.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="acc-item rounded-xl border border-[#E6DEC9] bg-[#F9F4EC]/70 overflow-hidden">
+          <button onclick="toggleAcc(this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left cursor-pointer">
+            <span class="text-[13.5px] font-semibold text-[#1D1B18]">2. Does this work on Mac or Linux?</span>
+            <span class="acc-chev text-[#767067] font-mono-tech text-xs shrink-0">▾</span>
+          </button>
+          <div class="acc-body">
+            <p class="px-4 pb-4 text-[13px] text-[#5C574F] leading-relaxed">
+              The packaged Admin Desktop wrapper is <strong>Windows 10/11 only</strong> (it uses native Edge WebView2). However, the underlying FastAPI backend can technically run cross-platform on macOS or Linux with manual Python + Ollama setup.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="acc-item rounded-xl border border-[#E6DEC9] bg-[#F9F4EC]/70 overflow-hidden">
+          <button onclick="toggleAcc(this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left cursor-pointer">
+            <span class="text-[13.5px] font-semibold text-[#1D1B18]">3. Do my screenshots or files ever leave my devices?</span>
+            <span class="acc-chev text-[#767067] font-mono-tech text-xs shrink-0">▾</span>
+          </button>
+          <div class="acc-body">
+            <p class="px-4 pb-4 text-[13px] text-[#5C574F] leading-relaxed">
+              Never. AM17 Sort is <strong>100% local and private</strong>. All files stay on your own drives (<code class="font-mono-tech text-[11px]">D:\</code> / <code class="font-mono-tech text-[11px]">E:\</code>) and every AI classification runs locally via Ollama—no cloud APIs or external uploads.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="acc-item rounded-xl border border-[#E6DEC9] bg-[#F9F4EC]/70 overflow-hidden">
+          <button onclick="toggleAcc(this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left cursor-pointer">
+            <span class="text-[13.5px] font-semibold text-[#1D1B18]">4. How does the phone app connect to my laptop away from home?</span>
+            <span class="acc-chev text-[#767067] font-mono-tech text-xs shrink-0">▾</span>
+          </button>
+          <div class="acc-body">
+            <p class="px-4 pb-4 text-[13px] text-[#5C574F] leading-relaxed">
+              It connects through <strong>Tailscale</strong>, a private encrypted mesh VPN. Install Tailscale on both your Windows laptop and Android phone—no router port forwarding or public IP exposure required.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="acc-item rounded-xl border border-[#E6DEC9] bg-[#F9F4EC]/70 overflow-hidden">
+          <button onclick="toggleAcc(this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left cursor-pointer">
+            <span class="text-[13.5px] font-semibold text-[#1D1B18]">5. Why does the dashboard show a "MAX FAN ↗" thermal warning instead of controlling fan speed?</span>
+            <span class="acc-chev text-[#767067] font-mono-tech text-xs shrink-0">▾</span>
+          </button>
+          <div class="acc-body">
+            <p class="px-4 pb-4 text-[13px] text-[#5C574F] leading-relaxed">
+              Many Windows gaming laptops lock fan RPM behind the motherboard's Embedded Controller (EC). Instead of fragile kernel drivers, AM17 alerts you when <strong>GPU ≥ 75°C</strong> or <strong>CPU ≥ 82°C</strong> (with 5°C hysteresis so alerts don't flicker) so you can switch your laptop fans to Max manually.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="acc-item rounded-xl border border-[#E6DEC9] bg-[#F9F4EC]/70 overflow-hidden">
+          <button onclick="toggleAcc(this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left cursor-pointer">
+            <span class="text-[13.5px] font-semibold text-[#1D1B18]">6. Will running local AI models crash or run out of GPU memory (VRAM)?</span>
+            <span class="acc-chev text-[#767067] font-mono-tech text-xs shrink-0">▾</span>
+          </button>
+          <div class="acc-body">
+            <p class="px-4 pb-4 text-[13px] text-[#5C574F] leading-relaxed">
+              No. A built-in <code class="font-mono-tech text-[11px]">asyncio.Lock()</code> ensures safe, sequential model swapping so two models never stack on top of each other on 6 GB GPUs like the RTX 3050.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 7 -->
+        <div class="acc-item rounded-xl border border-[#E6DEC9] bg-[#F9F4EC]/70 overflow-hidden">
+          <button onclick="toggleAcc(this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left cursor-pointer">
+            <span class="text-[13.5px] font-semibold text-[#1D1B18]">7. How do I update the Android APK or Windows app when a new version drops?</span>
+            <span class="acc-chev text-[#767067] font-mono-tech text-xs shrink-0">▾</span>
+          </button>
+          <div class="acc-body">
+            <p class="px-4 pb-4 text-[13px] text-[#5C574F] leading-relaxed">
+              Updates are published directly to <strong>GitHub Releases</strong>. Simply download the latest <code class="font-mono-tech text-[11px]">.apk</code> or <code class="font-mono-tech text-[11px]">.exe</code> right from the Releases section on this page and verify its SHA-256 checksum before installing over your previous version.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 8 -->
+        <div class="acc-item rounded-xl border border-[#E6DEC9] bg-[#F9F4EC]/70 overflow-hidden">
+          <button onclick="toggleAcc(this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left cursor-pointer">
+            <span class="text-[13.5px] font-semibold text-[#1D1B18]">8. What should I do if the server doesn't start or my phone can't reach it?</span>
+            <span class="acc-chev text-[#767067] font-mono-tech text-xs shrink-0">▾</span>
+          </button>
+          <div class="acc-body">
+            <p class="px-4 pb-4 text-[13px] text-[#5C574F] leading-relaxed">
+              Run through this quick checklist: verify <strong>Tailscale</strong> is connected on both devices, confirm <strong>Ollama</strong> is running, and try the PowerShell diagnostic commands above. Still stuck? Click <a href="mailto:Ayushmauryaofficial17@gmail.com?subject=AM17%20Sort%20Support%20Request&body=Hi%20Ayush,%0A%0AVersion%20(v1.0.0):%0ADevice%20/%20OS:%0AIssue%20description:%0A%0AThanks!" data-mailto-support class="text-[#C2593F] font-semibold underline hover:no-underline">Email Support</a> to reach out directly.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       7. CLEAN MINIMAL FOOTER
+       ===================================================================== -->
+  <footer class="border-t border-[#1D1B18]/10 bg-[#FBFBF9]">
+    <div class="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 py-9 flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div class="flex items-center gap-2.5">
+        <span class="w-6 h-6 rounded bg-[#1D1B18] border border-[#C2593F] text-[#F9F4EC] font-mono-tech text-[8.5px] font-bold flex items-center justify-center shrink-0">17</span>
+        <div>
+          <div class="font-semibold text-[14px] text-[#1D1B18]">AM17 Sort · Cloud Node</div>
+          <div class="text-[12px] text-[#767067]">Local-first AI screenshot &amp; archive workstation.</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-5 font-mono-tech text-[11px] text-[#5C574F]">
+        <a href="#specs" class="hover:text-[#1D1B18] transition">Specs</a>
+        <a href="#releases" class="hover:text-[#1D1B18] transition">Releases</a>
+        <a href="#faq" class="hover:text-[#1D1B18] transition">FAQ</a>
+        <a href="mailto:Ayushmauryaofficial17@gmail.com?subject=AM17%20Sort%20Support%20Request&body=Hi%20Ayush,%0A%0AVersion%20(v1.0.0):%0ADevice%20/%20OS:%0AIssue%20description:%0A%0AThanks!"
+           data-mailto-support
+           class="hover:text-[#C2593F] transition">Email Support</a>
+        <a id="footerGithubLink" href="https://github.com/ayushmaurya17/am17-smart-sort" target="_blank" rel="noopener noreferrer"
+           class="text-[#C2593F] font-semibold hover:underline transition">
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL: SIMULATED DOWNLOAD PROGRESS
+       ===================================================================== -->
+  <div id="dlModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1D1B18]/45 backdrop-blur-xs p-4">
+    <div class="studio-card w-full max-w-md p-6 space-y-4 font-mono-tech">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-[9.5px] font-bold text-[#C2593F] uppercase">GITHUB RELEASES · DOWNLOAD</div>
+          <h3 id="dlName" class="text-sm font-bold text-[#1D1B18] mt-0.5 truncate">AM17-Admin-Setup.exe</h3>
+          <div id="dlMeta" class="text-[10px] text-[#767067]">Windows 10/11 x64 · ~18.4 MB</div>
+        </div>
+        <button onclick="closeDownloadModal()" class="text-[#767067] hover:text-[#1D1B18] cursor-pointer text-sm shrink-0">✕</button>
+      </div>
+      <div class="space-y-1.5">
+        <div class="w-full h-2 rounded-full bg-[#EFE8DC] overflow-hidden">
+          <div id="dlBar" class="h-full bg-[#C2593F] rounded-full transition-all duration-150" style="width: 0%;"></div>
+        </div>
+        <div class="flex justify-between text-[10px] text-[#5C574F]">
+          <span id="dlStatus">Connecting to release endpoint...</span>
+          <strong id="dlPct" class="text-[#1D1B18]">0%</strong>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <a id="dlDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="text-[10px] text-[#C2593F] underline hover:no-underline hidden">Open direct URL ↗</a>
+        <button onclick="closeDownloadModal()" class="ml-auto px-4 py-1.5 rounded-lg bg-[#EFE8DC] hover:bg-[#E4DDD0] text-[#1D1B18] text-[10.5px] font-bold cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: BUG REPORT FORM
+       ===================================================================== -->
+  <div id="bugModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1D1B18]/45 backdrop-blur-xs p-4">
+    <div class="studio-card w-full max-w-lg p-6 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div class="font-mono-tech text-[9.5px] font-bold text-[#C2593F] uppercase">SUPPORT · ISSUE REPORT</div>
+          <h3 class="font-serif-ed text-2xl text-[#1D1B18] leading-tight">Report a bug or sensor issue</h3>
+        </div>
+        <button onclick="closeBugModal()" class="text-[#767067] hover:text-[#1D1B18] cursor-pointer text-sm">✕</button>
+      </div>
+
+      <form onsubmit="submitBugReport(event)" class="space-y-3 text-[13px]">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono-tech text-[10px] font-bold text-[#5C574F] mb-1">Component</label>
+            <select class="w-full h-9 px-3 rounded-lg bg-[#F9F4EC] border border-[#D8CEBC] text-[#1D1B18] focus:outline-none focus:border-[#C2593F]">
+              <option>Windows Desktop App (.exe)</option>
+              <option>Thermal Warning Banners</option>
+              <option>Ollama V1 Model Launcher</option>
+              <option>Android Companion (.apk)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-mono-tech text-[10px] font-bold text-[#5C574F] mb-1">Version</label>
+            <input id="bugVersionInput" type="text" value="v1.0.0" readonly class="w-full h-9 px-3 rounded-lg bg-[#EFE8DC] border border-[#D8CEBC] font-mono-tech text-[11px] text-[#5C574F]" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-mono-tech text-[10px] font-bold text-[#5C574F] mb-1">Summary</label>
+          <input id="bugSummary" required type="text" placeholder="e.g., GPU alert banner did not clear after cooldown"
+                 class="w-full h-9 px-3 rounded-lg bg-[#F9F4EC] border border-[#D8CEBC] text-[#1D1B18] focus:outline-none focus:border-[#C2593F]" />
+        </div>
+        <div>
+          <label class="block font-mono-tech text-[10px] font-bold text-[#5C574F] mb-1">Details / Logs</label>
+          <textarea rows="3" placeholder="Optional steps to reproduce or PowerShell output..."
+                    class="w-full p-3 rounded-lg bg-[#F9F4EC] border border-[#D8CEBC] text-[#1D1B18] focus:outline-none focus:border-[#C2593F]"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeBugModal()" class="px-4 py-2 rounded-lg bg-[#EFE8DC] text-[#1D1B18] font-mono-tech text-[11px] font-semibold cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-[#C2593F] hover:bg-[#A94830] text-white font-mono-tech text-[11px] font-bold cursor-pointer">
+            Submit Report
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-[#1D1B18] text-[#F9F4EC] border border-[#C2593F] font-mono-tech text-[11px] font-semibold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-200">
+    Copied! ✓
+  </div>
+
+  <script>
+    /* =====================================================================
+       EASY-TO-EDIT CONFIG BLOCK
+       Update these values whenever you publish a new GitHub Release!
+       ===================================================================== */
+    const CONFIG = {
+      repoUrl: "https://github.com/ayushmaurya17/am17-smart-sort",
+      version: "v1.0.0",
+      releaseDate: "Dec 2026",
+      supportEmail: "Ayushmauryaofficial17@gmail.com",
+      exeDownloadUrl: "https://github.com/ayushmaurya17/am17-smart-sort/releases/latest/download/AM17-Admin-Setup.exe",
+      apkDownloadUrl: "https://github.com/ayushmaurya17/am17-smart-sort/releases/latest/download/app-release.apk",
+      exeSha256: "REPLACE_WITH_REAL_EXE_SHA256",
+      apkSha256: "REPLACE_WITH_REAL_APK_SHA256",
+      exe: {
+        fileName: "AM17-Admin-Setup.exe",
+        sizeLabel: "~18.4 MB",
+        desc: "Windows 10/11 (x64) Installer",
+        url: "https://github.com/ayushmaurya17/am17-smart-sort/releases/latest/download/AM17-Admin-Setup.exe",
+        sha256: "REPLACE_WITH_REAL_EXE_SHA256"
+      },
+      apk: {
+        fileName: "app-release.apk",
+        sizeLabel: "~14.2 MB",
+        desc: "Android 10+ Companion APK",
+        url: "https://github.com/ayushmaurya17/am17-smart-sort/releases/latest/download/app-release.apk",
+        sha256: "REPLACE_WITH_REAL_APK_SHA256"
+      }
+    };
+
+    /* Build pre-filled mailto URI from CONFIG */
+    function getSupportMailto() {
+      const subject = encodeURIComponent("AM17 Sort Support Request");
+      const body = encodeURIComponent(
+        `Hi Ayush,\n\nVersion (${CONFIG.version}):\nDevice / OS:\nIssue description:\n\nThanks!`
+      );
+      return `mailto:${CONFIG.supportEmail}?subject=${subject}&body=${body}`;
+    }
+
+    /* Hydrate page text & links from CONFIG */
+    function applyConfig() {
+      CONFIG.exe.url = CONFIG.exeDownloadUrl;
+      CONFIG.apk.url = CONFIG.apkDownloadUrl;
+      CONFIG.exe.sha256 = CONFIG.exeSha256;
+      CONFIG.apk.sha256 = CONFIG.apkSha256;
+
+      const setText = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      };
+      const setHtml = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = value;
+      };
+      const setHref = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.href = value;
+      };
+      const setValue = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.value = value;
+      };
+
+      setText('navVersionBadge', CONFIG.version);
+      setHtml('heroReleasePill', `<span class="w-2 h-2 rounded-full bg-[#2D5A4A] pulse-dot"></span> ● LATEST RELEASE · ${CONFIG.version} · ${CONFIG.releaseDate}`);
+      setText('releasesBadge', `● Current: ${CONFIG.version}`);
+      setText('heroExeMeta', `Windows 10/11 (x64) · ${CONFIG.exe.sizeLabel}`);
+
+      setText('exeFileName', CONFIG.exe.fileName);
+      setText('exeHashText', CONFIG.exe.sha256);
+      setText('apkFileName', CONFIG.apk.fileName);
+      setText('apkHashText', CONFIG.apk.sha256);
+      setValue('bugVersionInput', CONFIG.version);
+
+      setHref('navGithubLink', CONFIG.repoUrl);
+      setHref('mobGithubLink', CONFIG.repoUrl);
+      setHref('footerGithubLink', CONFIG.repoUrl);
+
+      const mailtoHref = getSupportMailto();
+      document.querySelectorAll('[data-mailto-support]').forEach(el => {
+        el.setAttribute('href', mailtoHref);
+      });
+    }
+
+    /* Accordion toggle for FAQ / Changelog */
+    function toggleAcc(btn) {
+      const item = btn.closest('.acc-item');
+      if (item) item.classList.toggle('open');
+    }
+
+    /* Mobile Hamburger Drawer */
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const isOpen = menu.classList.toggle('open');
+      document.getElementById('iconOpen').classList.toggle('hidden', isOpen);
+      document.getElementById('iconClose').classList.toggle('hidden', !isOpen);
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.getElementById('iconOpen').classList.remove('hidden');
+      document.getElementById('iconClose').classList.add('hidden');
+    }
+
+    /* Toast Notification */
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('opacity-0'), 2400);
+    }
+
+    /* Iframe-Safe Clipboard Copy */
+    function copyText(text, btn, toastMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied! ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      }
+      showToast(toastMsg || 'Copied! ✓');
+    }
+
+    function copyConfigHash(type, btn) {
+      copyText(CONFIG[type].sha256, btn, `${type.toUpperCase()} SHA-256 copied! ✓`);
+    }
+
+    function copySupportEmail(btn) {
+      copyText(CONFIG.supportEmail, btn, 'Support email copied! ✓');
+    }
+
+    /* Simulated Download Modal */
+    let dlTimer = null;
+    function startDownload(type) {
+      const item = CONFIG[type];
+      document.getElementById('dlName').textContent = item.fileName;
+      document.getElementById('dlMeta').textContent = `${item.desc} · ${item.sizeLabel}`;
+      document.getElementById('dlBar').style.width = '0%';
+      document.getElementById('dlPct').textContent = '0%';
+      document.getElementById('dlStatus').textContent = 'Connecting to GitHub Releases...';
+
+      const directLink = document.getElementById('dlDirectLink');
+      directLink.href = item.url;
+      directLink.classList.add('hidden');
+
+      const modal = document.getElementById('dlModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      clearInterval(dlTimer);
+      let pct = 0;
+      dlTimer = setInterval(() => {
+        pct = Math.min(100, pct + Math.floor(Math.random() * 19) + 12);
+        document.getElementById('dlBar').style.width = `${pct}%`;
+        document.getElementById('dlPct').textContent = `${pct}%`;
+        if (pct < 50) document.getElementById('dlStatus').textContent = 'Streaming binary...';
+        else if (pct < 95) document.getElementById('dlStatus').textContent = 'Verifying SHA-256 checksum...';
+        else if (pct >= 100) {
+          clearInterval(dlTimer);
+          document.getElementById('dlStatus').textContent = '✓ Ready! (Simulated demo complete)';
+          directLink.classList.remove('hidden');
+          showToast(`${item.fileName} ready`);
+        }
+      }, 190);
+    }
+
+    function closeDownloadModal() {
+      clearInterval(dlTimer);
+      const modal = document.getElementById('dlModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* Bug Report Modal */
+    function openBugModal() {
+      const modal = document.getElementById('bugModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBugModal() {
+      const modal = document.getElementById('bugModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitBugReport(e) {
+      e.preventDefault();
+      const summary = document.getElementById('bugSummary').value.trim();
+      closeBugModal();
+      e.target.reset();
+      showToast(`Issue logged: "${summary.slice(0, 28)}..."`);
+    }
+
+    window.addEventListener('DOMContentLoaded', applyConfig);
+  </script>
+</body>
+</html>
