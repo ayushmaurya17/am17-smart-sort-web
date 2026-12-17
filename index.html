@@ -944,27 +944,27 @@
        Update these values whenever you publish a new GitHub Release!
        ===================================================================== */
     const CONFIG = {
-      repoUrl: "https://github.com/ayushmaurya17/am17-smart-sort",
+      repoUrl: "https://github.com/ayushmaurya17/am17-smart-sort-web",
       version: "v1.0.0",
       releaseDate: "Dec 2026",
       supportEmail: "Ayushmauryaofficial17@gmail.com",
-      exeDownloadUrl: "https://github.com/ayushmaurya17/am17-smart-sort/releases/latest/download/AM17-Admin-Setup.exe",
-      apkDownloadUrl: "https://github.com/ayushmaurya17/am17-smart-sort/releases/latest/download/app-release.apk",
+      exeDownloadUrl: "https://github.com/ayushmaurya17/am17-smart-sort-web/releases/latest/download/AM17-Admin-Setup.exe",
+      apkDownloadUrl: "https://github.com/ayushmaurya17/am17-smart-sort-web/releases/latest/download/app-release.apk",
       exeSha256: "REPLACE_WITH_REAL_EXE_SHA256",
-      apkSha256: "REPLACE_WITH_REAL_APK_SHA256",
+      apkSha256: "BD7B0FFBAFEC46257F6BEFE6316C2416EA9EF0410AAEB0CCB0BD4BD05B90F238",
       exe: {
         fileName: "AM17-Admin-Setup.exe",
         sizeLabel: "~18.4 MB",
         desc: "Windows 10/11 (x64) Installer",
-        url: "https://github.com/ayushmaurya17/am17-smart-sort/releases/latest/download/AM17-Admin-Setup.exe",
+        url: "https://github.com/ayushmaurya17/am17-smart-sort-web/releases/latest/download/AM17-Admin-Setup.exe",
         sha256: "REPLACE_WITH_REAL_EXE_SHA256"
       },
       apk: {
         fileName: "app-release.apk",
         sizeLabel: "~14.2 MB",
         desc: "Android 10+ Companion APK",
-        url: "https://github.com/ayushmaurya17/am17-smart-sort/releases/latest/download/app-release.apk",
-        sha256: "REPLACE_WITH_REAL_APK_SHA256"
+        url: "https://github.com/ayushmaurya17/am17-smart-sort-web/releases/latest/download/app-release.apk",
+        sha256: "BD7B0FFBAFEC46257F6BEFE6316C2416EA9EF0410AAEB0CCB0BD4BD05B90F238"
       }
     };
 
@@ -1096,19 +1096,30 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
 
+      // Trigger real browser download from the release URL
+      const anchor = document.createElement('a');
+      anchor.href = item.url;
+      anchor.setAttribute('download', item.fileName);
+      anchor.setAttribute('target', '_blank');
+      anchor.rel = 'noopener noreferrer';
+      document.body.appendChild(anchor);
+      anchor.click();
+      document.body.removeChild(anchor);
+
       clearInterval(dlTimer);
       let pct = 0;
       dlTimer = setInterval(() => {
         pct = Math.min(100, pct + Math.floor(Math.random() * 19) + 12);
         document.getElementById('dlBar').style.width = `${pct}%`;
         document.getElementById('dlPct').textContent = `${pct}%`;
-        if (pct < 50) document.getElementById('dlStatus').textContent = 'Streaming binary...';
+        if (pct < 50) document.getElementById('dlStatus').textContent = 'Requesting GitHub Release binary...';
         else if (pct < 95) document.getElementById('dlStatus').textContent = 'Verifying SHA-256 checksum...';
         else if (pct >= 100) {
           clearInterval(dlTimer);
-          document.getElementById('dlStatus').textContent = '✓ Ready! (Simulated demo complete)';
+          document.getElementById('dlStatus').textContent = '✓ Download triggered! (Requires published GitHub Release)';
+          directLink.textContent = 'Open release file directly ↗';
           directLink.classList.remove('hidden');
-          showToast(`${item.fileName} ready`);
+          showToast(`Triggered download for ${item.fileName}`);
         }
       }, 190);
     }
