@@ -852,37 +852,6 @@
   </footer>
 
   <!-- =====================================================================
-       MODAL: SIMULATED DOWNLOAD PROGRESS
-       ===================================================================== -->
-  <div id="dlModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1D1B18]/45 backdrop-blur-xs p-4">
-    <div class="studio-card w-full max-w-md p-6 space-y-4 font-mono-tech">
-      <div class="flex items-start justify-between gap-2">
-        <div class="min-w-0">
-          <div class="text-[9.5px] font-bold text-[#C2593F] uppercase">GITHUB RELEASES · DOWNLOAD</div>
-          <h3 id="dlName" class="text-sm font-bold text-[#1D1B18] mt-0.5 truncate">AM17-Admin-Setup.exe</h3>
-          <div id="dlMeta" class="text-[10px] text-[#767067]">Windows 10/11 x64 · ~18.4 MB</div>
-        </div>
-        <button onclick="closeDownloadModal()" class="text-[#767067] hover:text-[#1D1B18] cursor-pointer text-sm shrink-0">✕</button>
-      </div>
-      <div class="space-y-1.5">
-        <div class="w-full h-2 rounded-full bg-[#EFE8DC] overflow-hidden">
-          <div id="dlBar" class="h-full bg-[#C2593F] rounded-full transition-all duration-150" style="width: 0%;"></div>
-        </div>
-        <div class="flex justify-between text-[10px] text-[#5C574F]">
-          <span id="dlStatus">Connecting to release endpoint...</span>
-          <strong id="dlPct" class="text-[#1D1B18]">0%</strong>
-        </div>
-      </div>
-      <div class="flex items-center justify-between gap-2 pt-1">
-        <a id="dlDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="text-[10px] text-[#C2593F] underline hover:no-underline hidden">Open direct URL ↗</a>
-        <button onclick="closeDownloadModal()" class="ml-auto px-4 py-1.5 rounded-lg bg-[#EFE8DC] hover:bg-[#E4DDD0] text-[#1D1B18] text-[10.5px] font-bold cursor-pointer">
-          Close
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
        MODAL: BUG REPORT FORM
        ===================================================================== -->
   <div id="bugModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1D1B18]/45 backdrop-blur-xs p-4">
@@ -1078,57 +1047,26 @@
       copyText(CONFIG.supportEmail, btn, 'Support email copied! ✓');
     }
 
-    /* Simulated Download Modal */
-    let dlTimer = null;
+    /* Direct, Unblocked Download Trigger (No Fake Progress Animation) */
     function startDownload(type) {
       const item = CONFIG[type];
-      document.getElementById('dlName').textContent = item.fileName;
-      document.getElementById('dlMeta').textContent = `${item.desc} · ${item.sizeLabel}`;
-      document.getElementById('dlBar').style.width = '0%';
-      document.getElementById('dlPct').textContent = '0%';
-      document.getElementById('dlStatus').textContent = 'Connecting to GitHub Releases...';
+      if (!item || !item.url) return;
 
-      const directLink = document.getElementById('dlDirectLink');
-      directLink.href = item.url;
-      directLink.classList.add('hidden');
-
-      const modal = document.getElementById('dlModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-
-      // Trigger real browser download from the release URL
-      const anchor = document.createElement('a');
-      anchor.href = item.url;
-      anchor.setAttribute('download', item.fileName);
-      anchor.setAttribute('target', '_blank');
-      anchor.rel = 'noopener noreferrer';
-      document.body.appendChild(anchor);
-      anchor.click();
-      document.body.removeChild(anchor);
-
-      clearInterval(dlTimer);
-      let pct = 0;
-      dlTimer = setInterval(() => {
-        pct = Math.min(100, pct + Math.floor(Math.random() * 19) + 12);
-        document.getElementById('dlBar').style.width = `${pct}%`;
-        document.getElementById('dlPct').textContent = `${pct}%`;
-        if (pct < 50) document.getElementById('dlStatus').textContent = 'Requesting GitHub Release binary...';
-        else if (pct < 95) document.getElementById('dlStatus').textContent = 'Verifying SHA-256 checksum...';
-        else if (pct >= 100) {
-          clearInterval(dlTimer);
-          document.getElementById('dlStatus').textContent = '✓ Download triggered! (Requires published GitHub Release)';
-          directLink.textContent = 'Open release file directly ↗';
-          directLink.classList.remove('hidden');
-          showToast(`Triggered download for ${item.fileName}`);
-        }
-      }, 190);
-    }
-
-    function closeDownloadModal() {
-      clearInterval(dlTimer);
-      const modal = document.getElementById('dlModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      try {
+        const anchor = document.createElement('a');
+        anchor.href = item.url;
+        anchor.setAttribute('download', item.fileName);
+        anchor.setAttribute('target', '_blank');
+        anchor.rel = 'noopener noreferrer';
+        document.body.appendChild(anchor);
+        anchor.click();
+        document.body.removeChild(anchor);
+        showToast(`Starting download: ${item.fileName}`);
+      } catch (err) {
+        // Fallback if programmatic click is blocked by browser/extension
+        window.open(item.url, '_blank', 'noopener,noreferrer');
+        showToast(`Opening release link for ${item.fileName}`);
+      }
     }
 
     /* Bug Report Modal */
