@@ -1068,39 +1068,18 @@
       copyText(CONFIG.supportEmail, btn, 'Support email copied! ✓');
     }
 
-    /* Simulated Download Modal */
-    let dlTimer = null;
+    /* Direct 1-Click Browser Download (no simulated modal) */
     function startDownload(type) {
       const item = CONFIG[type];
-      document.getElementById('dlName').textContent = item.fileName;
-      document.getElementById('dlMeta').textContent = `${item.desc} · ${item.sizeLabel}`;
-      document.getElementById('dlBar').style.width = '0%';
-      document.getElementById('dlPct').textContent = '0%';
-      document.getElementById('dlStatus').textContent = 'Connecting to GitHub Releases...';
-
-      const directLink = document.getElementById('dlDirectLink');
-      directLink.href = item.url;
-      directLink.classList.add('hidden');
-
-      const modal = document.getElementById('dlModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-
-      clearInterval(dlTimer);
-      let pct = 0;
-      dlTimer = setInterval(() => {
-        pct = Math.min(100, pct + Math.floor(Math.random() * 19) + 12);
-        document.getElementById('dlBar').style.width = `${pct}%`;
-        document.getElementById('dlPct').textContent = `${pct}%`;
-        if (pct < 50) document.getElementById('dlStatus').textContent = 'Streaming binary...';
-        else if (pct < 95) document.getElementById('dlStatus').textContent = 'Verifying SHA-256 checksum...';
-        else if (pct >= 100) {
-          clearInterval(dlTimer);
-          document.getElementById('dlStatus').textContent = '✓ Ready! (Simulated demo complete)';
-          directLink.classList.remove('hidden');
-          showToast(`${item.fileName} ready`);
-        }
-      }, 190);
+      if (!item || !item.url) return;
+      const a = document.createElement('a');
+      a.href = item.url;
+      a.download = item.fileName;
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast(`Downloading ${item.fileName}…`);
     }
 
     function closeDownloadModal() {
