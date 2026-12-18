@@ -29,16 +29,6 @@
 
     * { box-sizing: border-box; }
 
-    /* Hide scrollbar while keeping mouse-wheel & touch scrolling active */
-    html, body {
-      scrollbar-width: none; /* Firefox */
-      -ms-overflow-style: none; /* IE / Edge */
-    }
-    html::-webkit-scrollbar,
-    body::-webkit-scrollbar {
-      display: none; /* Chrome, Safari, Opera */
-    }
-
     body {
       margin: 0;
       min-height: 100vh;
@@ -156,7 +146,7 @@
        1. STICKY FROSTED-GLASS NAVIGATION + RESPONSIVE MOBILE MENU
        ===================================================================== -->
   <header class="sticky top-0 z-50 glass-nav">
-    <div class="w-full mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <!-- Brand Identity -->
       <a href="#overview" class="flex items-center gap-2.5 group shrink-0 min-w-0">
         <span class="w-8 h-8 rounded-lg bg-[#1D1B18] border border-[#C2593F] text-[#F9F4EC] font-mono-tech text-[10px] font-bold flex items-center justify-center shadow-xs group-hover:scale-105 transition shrink-0">
@@ -232,7 +222,7 @@
          2. HERO SECTION (1B WARM EDITORIAL + 2A QUIET STUDIO SPLIT)
          ===================================================================== -->
     <section id="overview" class="dot-paper border-b border-[#1D1B18]/8 pt-10 sm:pt-14 pb-14 sm:pb-20">
-      <div class="w-full mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
         <!-- Left Column: Editorial Headline & Download CTAs -->
         <div class="lg:col-span-5 space-y-6">
@@ -441,7 +431,7 @@
     <!-- =====================================================================
          3. HARDWARE & ARCHITECTURE SPECS SECTION (#specs)
          ===================================================================== -->
-    <section id="specs" class="w-full mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-20 space-y-10">
+    <section id="specs" class="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-10">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <div class="font-mono-tech text-[10.5px] font-bold uppercase tracking-widest text-[#C2593F]">System Specifications</div>
@@ -531,7 +521,7 @@
     <!-- =====================================================================
          4. RELEASES, DOWNLOADS & VERIFICATION SECTION (#releases)
          ===================================================================== -->
-    <section id="releases" class="w-full mx-auto px-4 sm:px-6 lg:px-10 pb-16 sm:pb-20 space-y-6">
+    <section id="releases" class="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <div class="font-mono-tech text-[10.5px] font-bold uppercase tracking-widest text-[#C2593F]">Releases &amp; Verification</div>
@@ -625,7 +615,7 @@
     <!-- =====================================================================
          5. SUPPORT & QUICK START (#support)
          ===================================================================== -->
-    <section id="support" class="w-full mx-auto px-4 sm:px-6 lg:px-10 pb-12 sm:pb-16 space-y-8">
+    <section id="support" class="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 space-y-8">
       <div>
         <div class="font-mono-tech text-[10.5px] font-bold uppercase tracking-widest text-[#C2593F]">Support &amp; Quick Start</div>
         <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1D1B18] mt-1">
@@ -704,7 +694,7 @@
     <!-- =====================================================================
          6. EXPANDED FAQ (#faq) — 8 CLEAR, BEGINNER-FRIENDLY ACCORDIONS
          ===================================================================== -->
-    <section id="faq" class="w-full mx-auto px-4 sm:px-6 lg:px-10 pb-16 sm:pb-20 space-y-6">
+    <section id="faq" class="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <div class="font-mono-tech text-[10.5px] font-bold uppercase tracking-widest text-[#C2593F]">FAQ</div>
@@ -719,12 +709,12 @@
         <!-- FAQ 1 -->
         <div class="acc-item open rounded-xl border border-[#E6DEC9] bg-[#F9F4EC]/70 overflow-hidden">
           <button onclick="toggleAcc(this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left cursor-pointer">
-            <span class="text-[13.5px] font-semibold text-[#1D1B18]">1. How do I install and run AM17 Sort on Windows?</span>
+            <span class="text-[13.5px] font-semibold text-[#1D1B18]">1. My phone says "The Server is down" even though my laptop is turned on — what do I check?</span>
             <span class="acc-chev text-[#767067] font-mono-tech text-xs shrink-0">▾</span>
           </button>
           <div class="acc-body">
             <p class="px-4 pb-4 text-[13px] text-[#5C574F] leading-relaxed">
-              Run <code class="font-mono-tech text-[11px]">AM17-Admin-Setup.exe</code> (or launch the server script inside your local folder). AM17 Sort uses an on-demand lifecycle with <strong>zero auto-boot</strong>—it never runs on Windows startup and only stays active while you have it open.
+              First, open your laptop's Admin Dashboard and check if <strong>Put Down (503)</strong> or a scheduled maintenance shutdown was triggered. If the node is set to <strong>Online</strong>, make sure: (1) <strong>Tailscale</strong> is connected on both your phone and laptop, (2) Windows didn't put the laptop to sleep, and (3) the server is bound to <code class="font-mono-tech text-[11px]">0.0.0.0:8000</code> with Windows Firewall allowing TCP port <code class="font-mono-tech text-[11px]">8000</code>.
             </p>
           </div>
         </div>
@@ -732,12 +722,12 @@
         <!-- FAQ 2 -->
         <div class="acc-item rounded-xl border border-[#E6DEC9] bg-[#F9F4EC]/70 overflow-hidden">
           <button onclick="toggleAcc(this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left cursor-pointer">
-            <span class="text-[13.5px] font-semibold text-[#1D1B18]">2. Does this work on Mac or Linux?</span>
+            <span class="text-[13.5px] font-semibold text-[#1D1B18]">2. How can a friend connect to my laptop server from another city without seeing my other devices?</span>
             <span class="acc-chev text-[#767067] font-mono-tech text-xs shrink-0">▾</span>
           </button>
           <div class="acc-body">
             <p class="px-4 pb-4 text-[13px] text-[#5C574F] leading-relaxed">
-              The packaged Admin Desktop wrapper is <strong>Windows 10/11 only</strong> (it uses native Edge WebView2). However, the underlying FastAPI backend can technically run cross-platform on macOS or Linux with manual Python + Ollama setup.
+              In your <strong>Tailscale Admin Console</strong> (<code class="font-mono-tech text-[11px]">console.tailscale.com/admin/machines</code>), click the <code class="font-mono-tech text-[11px]">···</code> menu on your laptop → <strong>Share</strong> → <strong>Copy share link</strong>. Send your friend that invite link plus your laptop's Tailscale URL (e.g. <code class="font-mono-tech text-[11px]">http://100.85.140.14:8000</code>). Sharing exposes <em>only</em> that laptop, and you can issue them a <strong>Friend GPU Key</strong> so their batches run RAM-only without touching your <code class="font-mono-tech text-[11px]">D:\</code> drive.
             </p>
           </div>
         </div>
@@ -745,12 +735,12 @@
         <!-- FAQ 3 -->
         <div class="acc-item rounded-xl border border-[#E6DEC9] bg-[#F9F4EC]/70 overflow-hidden">
           <button onclick="toggleAcc(this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left cursor-pointer">
-            <span class="text-[13.5px] font-semibold text-[#1D1B18]">3. Do my screenshots or files ever leave my devices?</span>
+            <span class="text-[13.5px] font-semibold text-[#1D1B18]">3. Can I upload videos to Personal Cloud USB while AI Sorting is already running?</span>
             <span class="acc-chev text-[#767067] font-mono-tech text-xs shrink-0">▾</span>
           </button>
           <div class="acc-body">
             <p class="px-4 pb-4 text-[13px] text-[#5C574F] leading-relaxed">
-              Never. AM17 Sort is <strong>100% local and private</strong>. All files stay on your own drives (<code class="font-mono-tech text-[11px]">D:\</code> / <code class="font-mono-tech text-[11px]">E:\</code>) and every AI classification runs locally via Ollama—no cloud APIs or external uploads.
+              Yes! AI Sorting and Personal Cloud USB uploads run as independent pipelines. Once you start a Sort batch, you can open <strong>Select &amp; Sort</strong>, switch to <strong>Cloud</strong>, and queue photos or videos right away—both progress bars update side-by-side in the app and in your phone's background notification shade.
             </p>
           </div>
         </div>
@@ -758,12 +748,12 @@
         <!-- FAQ 4 -->
         <div class="acc-item rounded-xl border border-[#E6DEC9] bg-[#F9F4EC]/70 overflow-hidden">
           <button onclick="toggleAcc(this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left cursor-pointer">
-            <span class="text-[13.5px] font-semibold text-[#1D1B18]">4. How does the phone app connect to my laptop away from home?</span>
+            <span class="text-[13.5px] font-semibold text-[#1D1B18]">4. Do I have to re-approve my phone every time I close and reopen the app?</span>
             <span class="acc-chev text-[#767067] font-mono-tech text-xs shrink-0">▾</span>
           </button>
           <div class="acc-body">
             <p class="px-4 pb-4 text-[13px] text-[#5C574F] leading-relaxed">
-              It connects through <strong>Tailscale</strong>, a private encrypted mesh VPN. Install Tailscale on both your Windows laptop and Android phone—no router port forwarding or public IP exposure required.
+              No. Once the Admin approves your device, the connection stays remembered across app closes and restarts. It only disconnects if you manually tap <strong>Disconnect</strong> in <strong>Lists &amp; Settings</strong> (or if the server goes offline for maintenance).
             </p>
           </div>
         </div>
@@ -771,12 +761,12 @@
         <!-- FAQ 5 -->
         <div class="acc-item rounded-xl border border-[#E6DEC9] bg-[#F9F4EC]/70 overflow-hidden">
           <button onclick="toggleAcc(this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left cursor-pointer">
-            <span class="text-[13.5px] font-semibold text-[#1D1B18]">5. Why does the dashboard show a "MAX FAN ↗" thermal warning instead of controlling fan speed?</span>
+            <span class="text-[13.5px] font-semibold text-[#1D1B18]">5. My laptop hit 78°C Throttle mid-batch — will it crash or lose my screenshots?</span>
             <span class="acc-chev text-[#767067] font-mono-tech text-xs shrink-0">▾</span>
           </button>
           <div class="acc-body">
             <p class="px-4 pb-4 text-[13px] text-[#5C574F] leading-relaxed">
-              Many Windows gaming laptops lock fan RPM behind the motherboard's Embedded Controller (EC). Instead of fragile kernel drivers, AM17 alerts you when <strong>GPU ≥ 75°C</strong> or <strong>CPU ≥ 82°C</strong> (with 5°C hysteresis so alerts don't flicker) so you can switch your laptop fans to Max manually.
+              No. When GPU temperature reaches ≥ 75°C, AM17 Sort paces inference to 1 screenshot at a time and warns you to switch your laptop fans to Max (<code class="font-mono-tech text-[11px]">Fn+1</code> or Control Center) and lift the rear of the laptop slightly for airflow. Every completed screenshot is SHA-256 verified before moving on.
             </p>
           </div>
         </div>
@@ -784,12 +774,12 @@
         <!-- FAQ 6 -->
         <div class="acc-item rounded-xl border border-[#E6DEC9] bg-[#F9F4EC]/70 overflow-hidden">
           <button onclick="toggleAcc(this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left cursor-pointer">
-            <span class="text-[13.5px] font-semibold text-[#1D1B18]">6. Will running local AI models crash or run out of GPU memory (VRAM)?</span>
+            <span class="text-[13.5px] font-semibold text-[#1D1B18]">6. My external E:\ HDD isn't plugged in right now — is it still safe to sort?</span>
             <span class="acc-chev text-[#767067] font-mono-tech text-xs shrink-0">▾</span>
           </button>
           <div class="acc-body">
             <p class="px-4 pb-4 text-[13px] text-[#5C574F] leading-relaxed">
-              No. A built-in <code class="font-mono-tech text-[11px]">asyncio.Lock()</code> ensures safe, sequential model swapping so two models never stack on top of each other on 6 GB GPUs like the RTX 3050.
+              Completely safe. Full-resolution originals and JSON sidecars are always saved and SHA-256 verified on your primary <code class="font-mono-tech text-[11px]">D:\</code> NVMe SSD first. Whenever you plug <code class="font-mono-tech text-[11px]">E:\</code> back in later, click <strong>Sync Pending Mirrors</strong> in the Admin Dashboard to back up everything you sorted while unplugged.
             </p>
           </div>
         </div>
@@ -797,12 +787,12 @@
         <!-- FAQ 7 -->
         <div class="acc-item rounded-xl border border-[#E6DEC9] bg-[#F9F4EC]/70 overflow-hidden">
           <button onclick="toggleAcc(this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left cursor-pointer">
-            <span class="text-[13.5px] font-semibold text-[#1D1B18]">7. How do I update the Android APK or Windows app when a new version drops?</span>
+            <span class="text-[13.5px] font-semibold text-[#1D1B18]">7. How do I get a report of my sorted files, model tokens, and time taken?</span>
             <span class="acc-chev text-[#767067] font-mono-tech text-xs shrink-0">▾</span>
           </button>
           <div class="acc-body">
             <p class="px-4 pb-4 text-[13px] text-[#5C574F] leading-relaxed">
-              Updates are published directly to <strong>GitHub Releases</strong>. Simply download the latest <code class="font-mono-tech text-[11px]">.apk</code> or <code class="font-mono-tech text-[11px]">.exe</code> right from the Releases section on this page and verify its SHA-256 checksum before installing over your previous version.
+              In the phone app's <strong>Lists &amp; Settings → Request My Data &amp; Metrics</strong>, pick a timeline filter (Today, 7 Days, All Time, or Custom dates) and select the metrics you want (Files Sorted, Model Tokens, Time Taken, Storage, or Device Vitals). Once the Admin approves your request, you'll be prompted to enter your email address so the server can dispatch your filtered report.
             </p>
           </div>
         </div>
@@ -810,12 +800,12 @@
         <!-- FAQ 8 -->
         <div class="acc-item rounded-xl border border-[#E6DEC9] bg-[#F9F4EC]/70 overflow-hidden">
           <button onclick="toggleAcc(this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left cursor-pointer">
-            <span class="text-[13.5px] font-semibold text-[#1D1B18]">8. What should I do if the server doesn't start or my phone can't reach it?</span>
+            <span class="text-[13.5px] font-semibold text-[#1D1B18]">8. Which local AI model should I pick for a 6 GB GPU, and how do I update the app?</span>
             <span class="acc-chev text-[#767067] font-mono-tech text-xs shrink-0">▾</span>
           </button>
           <div class="acc-body">
             <p class="px-4 pb-4 text-[13px] text-[#5C574F] leading-relaxed">
-              Run through this quick checklist: verify <strong>Tailscale</strong> is connected on both devices, confirm <strong>Ollama</strong> is running, and try the PowerShell diagnostic commands above. Still stuck? Click <a href="mailto:Ayushmauryaofficial17@gmail.com?subject=AM17%20Sort%20Support%20Request&body=Hi%20Ayush,%0A%0AVersion%20(v1.0.0):%0ADevice%20/%20OS:%0AIssue%20description:%0A%0AThanks!" data-mailto-support class="text-[#C2593F] font-semibold underline hover:no-underline">Email Support</a> to reach out directly.
+              Keep <code class="font-mono-tech text-[11px]">qwen2.5vl:3b</code> as your daily default (~1.3s/img, great for UPI IDs, PNRs, and receipts), or switch to <code class="font-mono-tech text-[11px]">gemma3:4b</code> / <code class="font-mono-tech text-[11px]">minicpm-v:8b</code> from the Admin Dashboard when you need deeper scene detail. To update the Android APK or Windows setup, download the latest release right above—and if you're still stuck, <a href="mailto:Ayushmauryaofficial17@gmail.com?subject=AM17%20Sort%20Support%20Request&body=Hi%20Ayush,%0A%0AVersion%20(v1.0.0):%0ADevice%20/%20OS:%0AIssue%20description:%0A%0AThanks!" data-mailto-support class="text-[#C2593F] font-semibold underline hover:no-underline">Email Support</a>.
             </p>
           </div>
         </div>
@@ -827,7 +817,7 @@
        7. CLEAN MINIMAL FOOTER
        ===================================================================== -->
   <footer class="border-t border-[#1D1B18]/10 bg-[#FBFBF9]">
-    <div class="w-full mx-auto px-4 sm:px-6 lg:px-10 py-9 flex flex-col md:flex-row md:items-center justify-between gap-5">
+    <div class="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 py-9 flex flex-col md:flex-row md:items-center justify-between gap-5">
       <div class="flex items-center gap-2.5">
         <span class="w-6 h-6 rounded bg-[#1D1B18] border border-[#C2593F] text-[#F9F4EC] font-mono-tech text-[8.5px] font-bold flex items-center justify-center shrink-0">17</span>
         <div>
@@ -850,6 +840,37 @@
       </div>
     </div>
   </footer>
+
+  <!-- =====================================================================
+       MODAL: SIMULATED DOWNLOAD PROGRESS
+       ===================================================================== -->
+  <div id="dlModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1D1B18]/45 backdrop-blur-xs p-4">
+    <div class="studio-card w-full max-w-md p-6 space-y-4 font-mono-tech">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-[9.5px] font-bold text-[#C2593F] uppercase">GITHUB RELEASES · DOWNLOAD</div>
+          <h3 id="dlName" class="text-sm font-bold text-[#1D1B18] mt-0.5 truncate">AM17-Admin-Setup.exe</h3>
+          <div id="dlMeta" class="text-[10px] text-[#767067]">Windows 10/11 x64 · ~18.4 MB</div>
+        </div>
+        <button onclick="closeDownloadModal()" class="text-[#767067] hover:text-[#1D1B18] cursor-pointer text-sm shrink-0">✕</button>
+      </div>
+      <div class="space-y-1.5">
+        <div class="w-full h-2 rounded-full bg-[#EFE8DC] overflow-hidden">
+          <div id="dlBar" class="h-full bg-[#C2593F] rounded-full transition-all duration-150" style="width: 0%;"></div>
+        </div>
+        <div class="flex justify-between text-[10px] text-[#5C574F]">
+          <span id="dlStatus">Connecting to release endpoint...</span>
+          <strong id="dlPct" class="text-[#1D1B18]">0%</strong>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <a id="dlDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="text-[10px] text-[#C2593F] underline hover:no-underline hidden">Open direct URL ↗</a>
+        <button onclick="closeDownloadModal()" class="ml-auto px-4 py-1.5 rounded-lg bg-[#EFE8DC] hover:bg-[#E4DDD0] text-[#1D1B18] text-[10.5px] font-bold cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- =====================================================================
        MODAL: BUG REPORT FORM
@@ -913,27 +934,27 @@
        Update these values whenever you publish a new GitHub Release!
        ===================================================================== */
     const CONFIG = {
-      repoUrl: "https://github.com/ayushmaurya17/am17-smart-sort-web",
+      repoUrl: "https://github.com/ayushmaurya17/am17-smart-sort",
       version: "v1.0.0",
       releaseDate: "Dec 2026",
       supportEmail: "Ayushmauryaofficial17@gmail.com",
-      exeDownloadUrl: "https://github.com/ayushmaurya17/am17-smart-sort-web/releases/latest/download/AM17-Admin-Setup.exe",
-      apkDownloadUrl: "https://github.com/ayushmaurya17/am17-smart-sort-web/releases/latest/download/app-release.apk",
+      exeDownloadUrl: "https://github.com/ayushmaurya17/am17-smart-sort/releases/latest/download/AM17-Admin-Setup.exe",
+      apkDownloadUrl: "https://github.com/ayushmaurya17/am17-smart-sort/releases/latest/download/app-release.apk",
       exeSha256: "REPLACE_WITH_REAL_EXE_SHA256",
-      apkSha256: "5C5A76A79B6E83C8B5BA48DAB345B9A08B90872C2068D03B28C74D7934868200",
+      apkSha256: "REPLACE_WITH_REAL_APK_SHA256",
       exe: {
         fileName: "AM17-Admin-Setup.exe",
         sizeLabel: "~18.4 MB",
         desc: "Windows 10/11 (x64) Installer",
-        url: "https://github.com/ayushmaurya17/am17-smart-sort-web/releases/latest/download/AM17-Admin-Setup.exe",
+        url: "https://github.com/ayushmaurya17/am17-smart-sort/releases/latest/download/AM17-Admin-Setup.exe",
         sha256: "REPLACE_WITH_REAL_EXE_SHA256"
       },
       apk: {
         fileName: "app-release.apk",
         sizeLabel: "~14.2 MB",
         desc: "Android 10+ Companion APK",
-        url: "https://github.com/ayushmaurya17/am17-smart-sort-web/releases/latest/download/app-release.apk",
-        sha256: "5C5A76A79B6E83C8B5BA48DAB345B9A08B90872C2068D03B28C74D7934868200"
+        url: "https://github.com/ayushmaurya17/am17-smart-sort/releases/latest/download/app-release.apk",
+        sha256: "REPLACE_WITH_REAL_APK_SHA256"
       }
     };
 
@@ -1047,26 +1068,46 @@
       copyText(CONFIG.supportEmail, btn, 'Support email copied! ✓');
     }
 
-    /* Direct, Unblocked Download Trigger (No Fake Progress Animation) */
+    /* Simulated Download Modal */
+    let dlTimer = null;
     function startDownload(type) {
       const item = CONFIG[type];
-      if (!item || !item.url) return;
+      document.getElementById('dlName').textContent = item.fileName;
+      document.getElementById('dlMeta').textContent = `${item.desc} · ${item.sizeLabel}`;
+      document.getElementById('dlBar').style.width = '0%';
+      document.getElementById('dlPct').textContent = '0%';
+      document.getElementById('dlStatus').textContent = 'Connecting to GitHub Releases...';
 
-      try {
-        const anchor = document.createElement('a');
-        anchor.href = item.url;
-        anchor.setAttribute('download', item.fileName);
-        anchor.setAttribute('target', '_blank');
-        anchor.rel = 'noopener noreferrer';
-        document.body.appendChild(anchor);
-        anchor.click();
-        document.body.removeChild(anchor);
-        showToast(`Starting download: ${item.fileName}`);
-      } catch (err) {
-        // Fallback if programmatic click is blocked by browser/extension
-        window.open(item.url, '_blank', 'noopener,noreferrer');
-        showToast(`Opening release link for ${item.fileName}`);
-      }
+      const directLink = document.getElementById('dlDirectLink');
+      directLink.href = item.url;
+      directLink.classList.add('hidden');
+
+      const modal = document.getElementById('dlModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      clearInterval(dlTimer);
+      let pct = 0;
+      dlTimer = setInterval(() => {
+        pct = Math.min(100, pct + Math.floor(Math.random() * 19) + 12);
+        document.getElementById('dlBar').style.width = `${pct}%`;
+        document.getElementById('dlPct').textContent = `${pct}%`;
+        if (pct < 50) document.getElementById('dlStatus').textContent = 'Streaming binary...';
+        else if (pct < 95) document.getElementById('dlStatus').textContent = 'Verifying SHA-256 checksum...';
+        else if (pct >= 100) {
+          clearInterval(dlTimer);
+          document.getElementById('dlStatus').textContent = '✓ Ready! (Simulated demo complete)';
+          directLink.classList.remove('hidden');
+          showToast(`${item.fileName} ready`);
+        }
+      }, 190);
+    }
+
+    function closeDownloadModal() {
+      clearInterval(dlTimer);
+      const modal = document.getElementById('dlModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     /* Bug Report Modal */
