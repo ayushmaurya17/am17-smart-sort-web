@@ -543,17 +543,9 @@
               <span class="text-[9.5px] px-2 py-0.5 rounded bg-white border border-[#D8CEBC] text-[#5C574F] font-semibold">Windows x64 · ~18.4 MB</span>
               <span class="text-[9.5px] px-2 py-0.5 rounded bg-[#2D5A4A]/15 text-[#2D5A4A] font-bold">RECOMMENDED</span>
             </div>
-            <div class="text-[10px] text-[#5C574F] flex items-center gap-2 flex-wrap">
-              <span>SHA-256:</span>
-              <code id="exeHashText" class="px-2 py-0.5 rounded bg-white border border-[#E6DEC9] text-[#1D1B18] break-all">REPLACE_WITH_REAL_EXE_SHA256</code>
-            </div>
           </div>
 
           <div class="flex items-center gap-2 shrink-0 flex-wrap">
-            <button onclick="copyConfigHash('exe', this)"
-                    class="px-3.5 py-2 rounded-xl bg-white hover:bg-[#EFE8DC] border border-[#D8CEBC] text-[#1D1B18] text-[11px] font-semibold cursor-pointer transition">
-              Copy SHA-256
-            </button>
             <button onclick="startDownload('exe')"
                     class="px-4 py-2 rounded-xl bg-[#C2593F] hover:bg-[#A94830] text-white text-[11px] font-bold cursor-pointer transition shadow-sm">
               ↓ Download .exe
@@ -569,17 +561,9 @@
               <span class="text-[9.5px] px-2 py-0.5 rounded bg-white border border-[#D8CEBC] text-[#5C574F] font-semibold">Android 10+ · ~14.2 MB</span>
               <span class="text-[9.5px] px-2 py-0.5 rounded bg-[#EFE8DC] text-[#5C574F] font-semibold">COMPANION APP</span>
             </div>
-            <div class="text-[10px] text-[#5C574F] flex items-center gap-2 flex-wrap">
-              <span>SHA-256:</span>
-              <code id="apkHashText" class="px-2 py-0.5 rounded bg-white border border-[#E6DEC9] text-[#1D1B18] break-all">REPLACE_WITH_REAL_APK_SHA256</code>
-            </div>
           </div>
 
           <div class="flex items-center gap-2 shrink-0 flex-wrap">
-            <button onclick="copyConfigHash('apk', this)"
-                    class="px-3.5 py-2 rounded-xl bg-white hover:bg-[#EFE8DC] border border-[#D8CEBC] text-[#1D1B18] text-[11px] font-semibold cursor-pointer transition">
-              Copy SHA-256
-            </button>
             <button onclick="startDownload('apk')"
                     class="px-4 py-2 rounded-xl bg-[#1D1B18] hover:bg-[#35312C] text-[#F9F4EC] text-[11px] font-bold cursor-pointer transition shadow-sm">
               ↓ Download .apk
@@ -617,8 +601,7 @@
          ===================================================================== -->
     <section id="support" class="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 pb-12 sm:pb-16 space-y-8">
       <div>
-        <div class="font-mono-tech text-[10.5px] font-bold uppercase tracking-widest text-[#C2593F]">Support &amp; Quick Start</div>
-        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1D1B18] mt-1">
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1D1B18]">
           Direct support &amp; setup guides.
         </h2>
       </div>
@@ -627,7 +610,6 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <!-- Quick Start -->
         <div class="studio-card p-6 space-y-4">
-          <div class="font-mono-tech text-[10px] font-bold text-[#C2593F] uppercase tracking-wider">3-Step Quick Start</div>
           <div class="space-y-3 text-[13px] text-[#5C574F]">
             <div class="flex gap-3">
               <span class="font-mono-tech text-[10.5px] font-bold text-[#1D1B18] bg-[#EFE8DC] w-6 h-6 rounded-md flex items-center justify-center shrink-0">01</span>
@@ -727,7 +709,7 @@
           </button>
           <div class="acc-body">
             <p class="px-4 pb-4 text-[13px] text-[#5C574F] leading-relaxed">
-              In your <strong>Tailscale Admin Console</strong> (<code class="font-mono-tech text-[11px]">console.tailscale.com/admin/machines</code>), click the <code class="font-mono-tech text-[11px]">···</code> menu on your laptop → <strong>Share</strong> → <strong>Copy share link</strong>. Send your friend that invite link plus your laptop's Tailscale URL (e.g. <code class="font-mono-tech text-[11px]">http://100.85.140.14:8000</code>). Sharing exposes <em>only</em> that laptop, and you can issue them a <strong>Friend GPU Key</strong> so their batches run RAM-only without touching your <code class="font-mono-tech text-[11px]">D:\</code> drive.
+              In your <strong>Tailscale Admin Console</strong> (<code class="font-mono-tech text-[11px]">console.tailscale.com/admin/machines</code>), click the <code class="font-mono-tech text-[11px]">···</code> menu on your laptop → <strong>Share</strong> → <strong>Copy share link</strong>. Send your friend that invite link plus your laptop's Tailscale URL (e.g. <code class="font-mono-tech text-[11px]">http://100.85.140.14:8000</code>). Sharing exposes <em>only</em> that laptop, and you approve or block their device anytime from <strong>Connected Devices &amp; Access Control</strong>.
             </p>
           </div>
         </div>
